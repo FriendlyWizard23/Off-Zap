@@ -18,7 +18,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.launch
 
 /**
@@ -47,7 +46,7 @@ class ArchiveWorkService : Service() {
         if (!observing) {
             observing = true
             scope.launch {
-                work.tasks.conflate().collect { tasks ->
+                work.tasks.collect { tasks ->
                     if (tasks.isEmpty()) {
                         ServiceCompat.stopForeground(this@ArchiveWorkService, ServiceCompat.STOP_FOREGROUND_REMOVE)
                         stopSelf(lastStartId)
