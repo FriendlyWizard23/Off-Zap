@@ -150,13 +150,26 @@ folder layout, it needs a new manifest `formatVersion`. See
 
 ## Continuous integration
 
-The repository does not include CI workflows. A CI job needs only what is described above:
+[`.github/workflows/build-apk.yml`](../.github/workflows/build-apk.yml) tests and builds the
+project on GitHub's runners. It only runs when started by hand: **Actions → Build APK → Run
+workflow**, or `gh workflow run build-apk.yml`. The workflow runs the unit tests and lint, then
+builds the debug and release APKs. It uploads the APKs as the `off-zap-apks` artifact and the
+test and lint reports as the `reports` artifact. The run summary lists each APK's SHA-256 and
+signing certificate. Until the repository contains the Gradle wrapper and the Room schema files,
+the workflow also generates them and uploads them as the `files-to-commit` artifact.
 
-- JDK 17 or newer, Gradle 9.7.1 (or the wrapper) and the Android SDK with its licenses
-  accepted;
-- the commands from [Common tasks](#common-tasks);
-- for signed release builds, the four `OFFZAP_*` variables, with the keystore restored from a
-  secret into a temporary file.
+To sign the release APK with your release key, add these repository secrets under **Settings →
+Secrets and variables → Actions**:
+
+| Secret | Value |
+|---|---|
+| `OFFZAP_KEYSTORE_BASE64` | The keystore file, Base64-encoded (`base64 -w0 offzap-release.jks`) |
+| `OFFZAP_KEYSTORE_PASSWORD` | Keystore password |
+| `OFFZAP_KEY_ALIAS` | Key alias |
+| `OFFZAP_KEY_PASSWORD` | Key password |
+
+Without these secrets, the release APK is signed with the runner's debug key, which changes on
+every run. Such an APK is fine for testing, but never publish it.
 
 ## Release checklist
 
