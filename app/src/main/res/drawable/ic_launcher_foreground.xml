@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A speech bubble holding an archive box. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40,32H68A10,10 0,0 1,78,42V60A10,10 0,0 1,68,70H50L35,80L32.93,67.07A10,10 0,0 1,30,60V42A10,10 0,0 1,40,32Z" />
+    <path
+        android:fillColor="#FF008069"
+        android:pathData="M40,40H68V47H40Z M42,48H66V63H42Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M49,51H59V54H49Z" />
+</vector>

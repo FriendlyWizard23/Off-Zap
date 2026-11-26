@@ -1,0 +1,28 @@
+# Gradle / IDE
+.gradle/
+build/
+/local.properties
+/.idea/
+*.iml
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing material must never be committed
+*.jks
+*.keystore
+keystore.properties
+
+# Never commit WhatsApp data, keys or contact lists used for local testing
+*.crypt12
+*.crypt14
+*.crypt15
+msgstore*.db
+wa.db
+*.key
+/testdata/
+
+# OS noise
+.DS_Store
+Thumbs.db
